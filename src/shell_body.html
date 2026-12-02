@@ -1,0 +1,44 @@
+<header class="top">
+<nav class="tabs"><button class="tab on" data-tab="geral">Visão geral</button><button class="tab" data-tab="itens">Itens divergentes</button><button class="tab" data-tab="perdidos">Itens perdidos</button></nav>
+<span class="sep"></span>
+<div class="field fnl"><label for="inNova">Loja nova</label><input id="inNova" class="num" list="lojas" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="nº"></div>
+<div class="field fnl"><label for="inOrig">Loja base</label><input id="inOrig" class="num" list="lojas" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="nº"></div>
+<div class="field"><label for="selBase">Base</label><select id="selBase"></select></div>
+<span class="sep"></span>
+<button class="ico" id="bUndo" title="Voltar seleção (Ctrl+Z)"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="16" height="16" stroke-dasharray="2 2"/><path d="M12 6 7 10l5 4"/></svg></button>
+<button class="ico" id="bRedo" title="Avançar seleção (Ctrl+Y)"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="16" height="16" stroke-dasharray="2 2"/><path d="m8 6 5 4-5 4"/></svg></button>
+<button class="ico" id="bClear" title="Limpar seleções"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="16" height="16" stroke-dasharray="2 2"/><path d="m7 7 6 6M13 7l-6 6"/></svg></button>
+<input id="busca" type="search" maxlength="2000" placeholder="Pesquisar item (nome ou códigos)">
+<span class="sp"></span>
+<span class="info" id="info"></span>
+<button class="btn" id="btnImp" title="Importa .xlsx, .csv ou .txt e substitui a base selecionada ao lado">Atualizar base</button><input type="file" id="fileImp" class="hidden" accept=".xlsx,.csv,.txt">
+<button class="btn" id="btnCsv">Exportar CSV</button>
+</header>
+<datalist id="lojas"></datalist>
+<div class="fbar" id="fbar"></div>
+<div id="chips" class="chips hidden"></div>
+<div class="titulo" id="titulo"></div>
+<div id="msg" class="msg hidden"></div>
+<main id="main">
+<section id="v-geral">
+<div class="kpis" id="kpis"></div>
+<div class="grid">
+<div class="card"><h3>Categoria · itens ativos</h3><div class="leg"><span><i class="o"></i><b class="lgO">Loja base</b></span><span><i class="n"></i><b class="lgN">Loja nova</b></span></div><div class="scroll" id="cCat"></div></div>
+<div class="card"><h3>Divergências por categoria <span id="hDiv">loja nova</span></h3><div class="leg"><span><i class="la"></i><b id="lgA">Ativar</b></span><span><i class="ld"></i><b id="lgD">Desativar</b></span></div><div class="scroll" id="cDiv"></div></div>
+<div class="card"><h3>Sazonalidade · itens ativos <span>sem NORMAL</span></h3><div class="leg"><span><i class="o"></i><b class="lgO">Loja base</b></span><span><i class="n"></i><b class="lgN">Loja nova</b></span></div><div class="scroll" id="cSaz"></div></div>
+<div class="card"><h3 id="hClu">Mix por loja no cluster</h3><div class="cols" id="cClu"></div><div class="note" id="nClu"></div></div>
+</div>
+</section>
+<section id="v-itens" class="hidden">
+<div class="barinfo" id="barinfo"></div>
+<div class="tblwrap" id="tblwrap"><table><thead><tr id="thr"></tr></thead><tbody id="tb"></tbody></table></div>
+</section>
+<section id="v-perdidos" class="hidden">
+<div class="barinfo"><b>Lojas ativas</b> de <input id="lMin" class="numsm" inputmode="numeric" maxlength="4" placeholder="mín"> até <input id="lMax" class="numsm" inputmode="numeric" maxlength="4" placeholder="máx">
+<button class="btn" data-lp="1">1 loja</button><button class="btn" data-lp="3">até 3</button><button class="btn" data-lp="10">até 10</button><button class="btn" data-lp="x">Limpar</button><span id="lostInfo"></span></div>
+<div class="card lostcard"><h3>Itens por quantidade de lojas ativas <span>considera todas as lojas da base · clique numa barra para filtrar</span></h3><div class="cols" id="cHist"></div></div>
+<div class="tblwrap tw2" id="tblwrap2"><table><thead><tr id="thr2"></tr></thead><tbody id="tb2"></tbody></table></div>
+</section>
+</main>
+<div id="tip" class="tip hidden"></div>
+<div id="toast" class="toast hidden"></div>

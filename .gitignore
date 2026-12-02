@@ -1,0 +1,5 @@
+*.xlsx
+*.xls
+*.csv
+*.txt
+__pycache__/
