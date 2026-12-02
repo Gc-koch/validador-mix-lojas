@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iDTCpyN4QE93M29PuP8OLcZaY2uvqnbu7VT86GbH868='; style-src 'sha256-Mmy86CAjX2mCPtkziuNypyWOYF8VyYdGdqucjO845CM='; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pAIjU/ZkbCFP1KvFstlRsp+rAgyKUKgLlkPXe3ZKLUQ='; style-src 'sha256-xyztleNeV64OnR/EM0rcKIXmz9W4lu2QNRUSM+hjnJA='; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Validador de mix | Lojas novas</title>
 <style>*{box-sizing:border-box}
@@ -145,6 +145,16 @@ tr.dtl td{padding:4px 8px 6px 24px;background:#f7f9fc;border-bottom:1px solid #d
 .dng{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
 .dn{color:#4477aa;font-weight:600;min-width:90px}
 .dcl i{font-style:normal;font-weight:600;color:#555}
+
+.fbtn{max-width:280px}
+.fbtn>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#chips{display:none!important}
+
+.fbtn{height:auto;min-height:30px;padding:3px 10px}
+.fcol{display:flex;flex-direction:column;min-width:0;text-align:left;line-height:1.15}
+.fn{font-size:13px}
+.fbtn.on .fn{font-size:10px;opacity:.85;text-transform:uppercase;letter-spacing:.3px}
+.fv{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style></head><body>
 <header class="top">
 <nav class="tabs"><button class="tab on" data-tab="geral">Visão geral</button><button class="tab" data-tab="itens">Itens divergentes</button><button class="tab" data-tab="perdidos">Itens perdidos</button></nav>
@@ -191,7 +201,7 @@ tr.dtl td{padding:4px 8px 6px 24px;background:#f7f9fc;border-bottom:1px solid #d
 <div id="tip" class="tip hidden"></div>
 <div id="toast" class="toast hidden"></div>
 
-<script type="application/octet-stream" id="dados">H4sIAKNlD2sC/6tWSirNzClRsjI0tzQzNDcEIksjAx2lpMTi1GIlq+hqpbzE3FQlK6XA0sS8EiUdpeKS/CKwTKyOUnJOaXFJahGMl58CYaSkFifDWAUlUJYLnJmcCBNzhrGKS5OgQsEwVnFiFUwIxsqFKK/VgTvK7/DifIXEnMzc1LySxKLB4brYWgDTSu4SVAEAAA==</script>
+<script type="application/octet-stream" id="dados">H4sIAPQSEGsC/6tWSirNzClRsjI0tzQzMjQ1NTEwNTPSUUpKLE4tVrKKrlbKS8xNVbJSCixNzCtR0lEqLskvAsvE6igl55QWl6QWwXj5KRBGSmpxMoxVUAJlucCZyYkwMWcYq7g0CSoUDGMVJ1bBhGCsXIjyWh24o/wOL85XSMzJzE3NK0ksGhyui60FAAtNESFUAQAA</script>
 <script>'use strict';
 (async function(){
 const $=s=>document.querySelector(s);
@@ -526,8 +536,8 @@ function buildFbar(){
   const bar=$('#fbar');
   FL.forEach((f,ix)=>{
     const w=el('div','fw'+(ix>=FL.length-2?' right':''));f.w=w;
-    f.btn=el('button','fbtn');f.lab=el('span','',f.n);f.x=el('span','fx','✕');f.x.title='Limpar';
-    f.btn.append(f.lab,f.x);w.append(f.btn);
+    f.btn=el('button','fbtn');f.lab=el('span','fn',f.n);f.val=el('span','fv hidden');f.x=el('span','fx','✕');f.x.title='Limpar';
+    const col=el('span','fcol');col.append(f.lab,f.val);f.btn.append(col,f.x);w.append(f.btn);
     const dd=el('div','fdd hidden');f.dd=dd;
     if(f.text){
       f.inp=el(f.area?'textarea':'input','ftxt');if(f.area){f.inp.rows=4;f.inp.placeholder='Um ou vários códigos (cole da planilha)';}else f.inp.placeholder='Parte do nome do item';
@@ -579,9 +589,10 @@ function updateFbar(){
     const on=f.text?!!st[f.k].trim():f.set().size>0;
     if(f.only)f.w.classList.toggle('hidden',st.tab!==f.only);
     f.btn.classList.toggle('on',on);
-    let t=f.n;
-    if(on){if(f.text)t=st[f.k].trim().slice(0,22);else{const s=f.set();t=s.size===1?[...s][0]:`${s.size} de ${f.dic(b).filter(Boolean).length}`;}}
-    f.lab.textContent=t;f.x.classList.toggle('hidden',!on);
+    let v='';
+    if(on){if(f.text)v=st[f.k].trim().slice(0,40);else{const q=f.set();const tot=f.k==='lj'?counts(f).filter(c=>c>0).length:f.dic(b).filter(Boolean).length;v=q.size===1?[...q][0]:`${q.size} de ${tot}`;}}
+    f.lab.textContent=f.n;f.val.textContent=v;f.val.classList.toggle('hidden',!on);f.btn.title=on?`${f.n}: ${v}`:'';
+    f.x.classList.toggle('hidden',!on);
     const open=openF===f.k;f.dd.classList.toggle('hidden',!open);
     if(open&&!f.text)fillList(f);
   }

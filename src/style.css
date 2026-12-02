@@ -140,3 +140,13 @@ tr.dtl td{padding:4px 8px 6px 24px;background:#f7f9fc;border-bottom:1px solid #d
 .dng{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
 .dn{color:#4477aa;font-weight:600;min-width:90px}
 .dcl i{font-style:normal;font-weight:600;color:#555}
+
+.fbtn{max-width:280px}
+.fbtn>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#chips{display:none!important}
+
+.fbtn{height:auto;min-height:30px;padding:3px 10px}
+.fcol{display:flex;flex-direction:column;min-width:0;text-align:left;line-height:1.15}
+.fn{font-size:13px}
+.fbtn.on .fn{font-size:10px;opacity:.85;text-transform:uppercase;letter-spacing:.3px}
+.fv{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

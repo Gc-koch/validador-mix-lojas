@@ -332,8 +332,8 @@ function buildFbar(){
   const bar=$('#fbar');
   FL.forEach((f,ix)=>{
     const w=el('div','fw'+(ix>=FL.length-2?' right':''));f.w=w;
-    f.btn=el('button','fbtn');f.lab=el('span','',f.n);f.x=el('span','fx','✕');f.x.title='Limpar';
-    f.btn.append(f.lab,f.x);w.append(f.btn);
+    f.btn=el('button','fbtn');f.lab=el('span','fn',f.n);f.val=el('span','fv hidden');f.x=el('span','fx','✕');f.x.title='Limpar';
+    const col=el('span','fcol');col.append(f.lab,f.val);f.btn.append(col,f.x);w.append(f.btn);
     const dd=el('div','fdd hidden');f.dd=dd;
     if(f.text){
       f.inp=el(f.area?'textarea':'input','ftxt');if(f.area){f.inp.rows=4;f.inp.placeholder='Um ou vários códigos (cole da planilha)';}else f.inp.placeholder='Parte do nome do item';
@@ -385,9 +385,10 @@ function updateFbar(){
     const on=f.text?!!st[f.k].trim():f.set().size>0;
     if(f.only)f.w.classList.toggle('hidden',st.tab!==f.only);
     f.btn.classList.toggle('on',on);
-    let t=f.n;
-    if(on){if(f.text)t=st[f.k].trim().slice(0,22);else{const s=f.set();t=s.size===1?[...s][0]:`${s.size} de ${f.dic(b).filter(Boolean).length}`;}}
-    f.lab.textContent=t;f.x.classList.toggle('hidden',!on);
+    let v='';
+    if(on){if(f.text)v=st[f.k].trim().slice(0,40);else{const q=f.set();const tot=f.k==='lj'?counts(f).filter(c=>c>0).length:f.dic(b).filter(Boolean).length;v=q.size===1?[...q][0]:`${q.size} de ${tot}`;}}
+    f.lab.textContent=f.n;f.val.textContent=v;f.val.classList.toggle('hidden',!on);f.btn.title=on?`${f.n}: ${v}`:'';
+    f.x.classList.toggle('hidden',!on);
     const open=openF===f.k;f.dd.classList.toggle('hidden',!open);
     if(open&&!f.text)fillList(f);
   }
